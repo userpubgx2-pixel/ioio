@@ -1,0 +1,788 @@
+<!-- File: sahak-al-shawq-letter.html -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تفتكرى انا بجد 💙🤎</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #fdf8f2;
+      --paper: #fffdf9;
+      --ink: #2c241e;
+      --muted: #7a6b60;
+      --env-front: #e8d5c0;
+      --env-flap: #dfc5a8;
+      --env-back: #cfa982;
+      --wax: #b83b3b;
+      --yes-base: #2d3748;
+      --yes-light-blue: #38bdf8;
+      --border: #e6d7c3;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(#e5d5c3 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* شاشة الظرف */
+    #envelope-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #fffaf3 0%, #f3e6d6 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+      transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s;
+    }
+
+    #envelope-screen.opened {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: min(420px, 92vw);
+      margin-top: 40px;
+    }
+
+    .peeking-cat {
+      position: absolute;
+      top: -54px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 96px;
+      height: 64px;
+      z-index: 1;
+      animation: catBob 2.6s ease-in-out infinite;
+    }
+
+    .mini-side-cat {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      z-index: 0;
+      opacity: 0.92;
+    }
+    .mini-cat-1 { top: -22px; right: -14px; animation: swayCat 3.2s ease-in-out infinite; }
+    .mini-cat-2 { bottom: -22px; left: -14px; animation: swayCat 2.9s ease-in-out infinite reverse; }
+
+    @keyframes catBob {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-7px); }
+    }
+
+    @keyframes swayCat {
+      0%, 100% { transform: rotate(-6deg) translateY(0); }
+      50% { transform: rotate(7deg) translateY(-5px); }
+    }
+
+    .envelope-card {
+      position: relative;
+      z-index: 2;
+      background: var(--env-front);
+      border: 2px solid var(--env-back);
+      border-radius: 18px;
+      padding: 46px 24px 32px;
+      text-align: center;
+      box-shadow: 0 22px 45px rgba(74, 53, 37, 0.16);
+      overflow: hidden;
+    }
+
+    .envelope-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 55px;
+      background: var(--env-flap);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .wax-seal {
+      position: relative;
+      z-index: 3;
+      width: 48px;
+      height: 48px;
+      margin: -22px auto 14px;
+      background: var(--wax);
+      color: #fff;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      box-shadow: 0 4px 12px rgba(184, 59, 59, 0.4);
+      border: 2px dashed rgba(255,255,255,0.45);
+      animation: pulseSeal 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseSeal {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .envelope-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin: 6px 0 8px;
+      color: var(--ink);
+    }
+
+    .envelope-sub {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin: 0 0 24px;
+    }
+
+    .choice-area {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      min-height: 56px;
+    }
+
+    .btn {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 11px 30px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+    }
+
+    #yes-btn {
+      background-color: var(--yes-base);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(45, 55, 72, 0.22);
+    }
+
+    #yes-btn.near,
+    #yes-btn:hover {
+      background-color: var(--yes-light-blue);
+      color: #082f49;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.55);
+      transform: scale(1.07);
+    }
+
+    #no-btn {
+      background-color: #ffffff;
+      color: #7f1d1d;
+      border: 1.5px solid #fca5a5;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      z-index: 120;
+    }
+
+    #no-hint {
+      margin-top: 14px;
+      min-height: 22px;
+      font-size: 0.9rem;
+      color: #9a3412;
+      font-weight: 600;
+    }
+
+    /* انفجار القلوب الزرقاء والحمراء */
+    #heart-burst-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 200;
+      overflow: hidden;
+    }
+
+    .burst-heart {
+      position: absolute;
+      bottom: -40px;
+      font-size: var(--size, 26px);
+      animation: heartRise var(--dur, 2.6s) cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.14));
+    }
+
+    @keyframes heartRise {
+      0% {
+        transform: translate3d(0, 0, 0) scale(0.4) rotate(0deg);
+        opacity: 0;
+      }
+      15% { opacity: 1; }
+      100% {
+        transform: translate3d(var(--drift, 0px), calc(-100vh - 90px), 0) scale(var(--scale, 1.25)) rotate(var(--rot, 35deg));
+        opacity: 0;
+      }
+    }
+
+    /* شاشة الأغنية بعد فتح الظرف */
+    #song-gate-screen {
+      display: none;
+      max-width: 560px;
+      margin: 12vh auto 0;
+      padding: 20px;
+    }
+
+    #song-gate-screen.visible {
+      display: block;
+      animation: gateAppear 0.55s ease forwards;
+    }
+
+    @keyframes gateAppear {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .song-gate-card {
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 34px 24px;
+      text-align: center;
+      box-shadow: 0 18px 42px rgba(60, 42, 28, 0.1);
+    }
+
+    .song-gate-icon {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    .song-gate-msg {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.7;
+      margin: 0 0 14px;
+    }
+
+    .song-gate-track {
+      display: inline-block;
+      direction: ltr;
+      background: #e0f2fe;
+      color: #0c4a6e;
+      border: 1.5px solid #bae6fd;
+      border-radius: 999px;
+      padding: 8px 20px;
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 22px;
+    }
+
+    .ready-letter-btn {
+      width: 100%;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+      padding: 13px 24px;
+      border-radius: 16px;
+      border: none;
+      background-color: var(--yes-base);
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(45, 55, 72, 0.24);
+      transition: transform 0.2s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .ready-letter-btn:hover {
+      background-color: var(--yes-light-blue);
+      color: #082f49;
+      transform: translateY(-2px);
+    }
+
+    /* صفحة الرسالة */
+    #letter-page {
+      display: none;
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 32px 18px 115px;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    #letter-page.visible {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* اسم الأغنية في أول الجواب */
+    .music-banner {
+      margin-bottom: 18px;
+      padding: 13px 18px;
+      border-radius: 16px;
+      border: 1.5px solid #bae6fd;
+      background: linear-gradient(135deg, #fffdf9, #e0f2fe);
+      color: #0c4a6e;
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.16);
+    }
+
+    .music-banner-track {
+      direction: ltr;
+    }
+
+    .paper-sheet {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px 26px;
+      box-shadow: 0 16px 40px rgba(60, 42, 28, 0.08);
+      position: relative;
+    }
+
+    .paper-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      border-bottom: 1.5px dashed var(--border);
+    }
+
+    .letter-heading {
+      margin: 0;
+      font-family: 'Amiri', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .date-pill {
+      background: #f5ebe0;
+      color: #6f4e37;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #faf3ea;
+      color: var(--ink);
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .tool-btn:hover { background: #f0e1cf; }
+    .tool-btn.primary {
+      background: #38bdf8;
+      color: #082f49;
+      border-color: #38bdf8;
+    }
+
+    .letter-body {
+      font-family: 'Amiri', serif;
+      font-size: 1.32rem;
+      line-height: 2.1;
+      color: var(--ink);
+      white-space: pre-line;
+      margin: 0;
+    }
+
+    .letter-closing {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+      text-align: center;
+      font-family: 'Amiri', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .toast {
+      margin-top: 12px;
+      min-height: 22px;
+      font-size: 0.9rem;
+      color: #0284c7;
+      font-weight: 700;
+    }
+
+    /* القطط السوداء التفاعلية عند التمرير */
+    .scroll-cat {
+      position: fixed;
+      z-index: 40;
+      width: 78px;
+      height: 78px;
+      pointer-events: none;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      opacity: 0;
+    }
+    .scroll-cat.active { opacity: 1; }
+
+    #cat-left { left: -14px; top: 24%; transform: translateX(-60px) rotate(16deg); }
+    #cat-left.active { transform: translateX(0) rotate(12deg); }
+
+    #cat-right { right: -14px; top: 52%; transform: translateX(60px) rotate(-16deg); }
+    #cat-right.active { transform: translateX(0) rotate(-12deg); }
+
+    #cat-top-right { right: 16px; top: 12px; width: 62px; height: 62px; transform: translateY(-50px); }
+    #cat-top-right.active { transform: translateY(0) rotate(8deg); }
+
+    #cat-bottom { left: 50%; bottom: -8px; transform: translate(-50%, 60px); }
+    #cat-bottom.active { transform: translate(-50%, 0); }
+  </style>
+</head>
+<body>
+
+  <div id="heart-burst-layer" aria-hidden="true"></div>
+  <audio id="letter-audio" preload="metadata" loop></audio>
+
+  <!-- شاشة الظرف -->
+  <section id="envelope-screen">
+    <div class="envelope-wrapper">
+      <svg class="mini-side-cat mini-cat-1" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M25 45 L18 14 L42 30 Z" fill="#18181b"/>
+        <path d="M75 45 L82 14 L58 30 Z" fill="#18181b"/>
+        <circle cx="50" cy="56" r="30" fill="#18181b"/>
+        <circle cx="40" cy="52" r="5" fill="#38bdf8"/>
+        <circle cx="60" cy="52" r="5" fill="#38bdf8"/>
+        <circle cx="40" cy="52" r="2.2" fill="#000"/>
+        <circle cx="60" cy="52" r="2.2" fill="#000"/>
+      </svg>
+
+      <svg class="mini-side-cat mini-cat-2" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M25 45 L18 14 L42 30 Z" fill="#18181b"/>
+        <path d="M75 45 L82 14 L58 30 Z" fill="#18181b"/>
+        <circle cx="50" cy="56" r="30" fill="#18181b"/>
+        <circle cx="40" cy="52" r="5" fill="#ef4444"/>
+        <circle cx="60" cy="52" r="5" fill="#ef4444"/>
+        <circle cx="40" cy="52" r="2.2" fill="#000"/>
+        <circle cx="60" cy="52" r="2.2" fill="#000"/>
+      </svg>
+
+      <svg class="peeking-cat" viewBox="0 0 120 80" aria-hidden="true">
+        <path d="M26 52 L20 14 L46 34 Z" fill="#18181b"/>
+        <path d="M94 52 L100 14 L74 34 Z" fill="#18181b"/>
+        <path d="M27 45 L24 23 L40 35 Z" fill="#f472b6" opacity="0.55"/>
+        <path d="M93 45 L96 23 L80 35 Z" fill="#f472b6" opacity="0.55"/>
+        <ellipse cx="60" cy="56" rx="38" ry="26" fill="#18181b"/>
+        <circle cx="46" cy="50" r="6.5" fill="#fde047"/>
+        <circle cx="74" cy="50" r="6.5" fill="#fde047"/>
+        <circle cx="46" cy="50" r="3" fill="#09090b"/>
+        <circle cx="74" cy="50" r="3" fill="#09090b"/>
+        <circle cx="44.5" cy="48.5" r="1.2" fill="#fff"/>
+        <circle cx="72.5" cy="48.5" r="1.2" fill="#fff"/>
+        <polygon points="57,58 63,58 60,62" fill="#f9a8d4"/>
+      </svg>
+
+      <div class="envelope-card">
+        <div class="wax-seal">💌</div>
+        <h1 class="envelope-title">تفتكرى انا بجد 💙🤎</h1>
+        <p class="envelope-sub">تحب تفتح الجواب وتقرأ اللي جواه؟</p>
+
+        <div class="choice-area">
+          <button id="yes-btn" class="btn" type="button">نعم</button>
+          <button id="no-btn" class="btn" type="button">لا</button>
+        </div>
+        <div id="no-hint"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- شاشة الأغنية بعد فتح الظرف -->
+  <section id="song-gate-screen" aria-live="polite">
+    <div class="song-gate-card">
+      <div class="song-gate-icon">🐈‍⬛💙</div>
+      <h2 class="song-gate-msg">الاغنية دى عشانك انتى ياريت تسمعيها و انتى بتقرائى الظرف</h2>
+      <div class="song-gate-track">tul8te - Wala Ash Wala Kan</div>
+      <button id="ready-letter-btn" class="ready-letter-btn" type="button">مستعد تقراء الجواب</button>
+    </div>
+  </section>
+
+  <!-- صفحة محتوى الجواب -->
+  <main id="letter-page">
+    <div class="music-banner">
+      <span>🐈‍⬛💙</span>
+      <span class="music-banner-track">tul8te - Wala Ash Wala Kan</span>
+    </div>
+
+    <article class="paper-sheet">
+      <div class="paper-header">
+        <h1 class="letter-heading">تفتكرى انا بجد</h1>
+        <span class="date-pill">📅 1/1/2027</span>
+        <div class="toolbar">
+          <button id="save-btn" class="tool-btn primary" type="button">حفظ الرسالة</button>
+          <button id="copy-btn" class="tool-btn" type="button">نسخ الرسالة</button>
+        </div>
+      </div>
+
+      <div id="letter-content" class="letter-body">هو بجد انا مش عارف انا ليه زى م بتقولى بس بجد فى حجات كتير اول مرة احسها ف حياتى نحيت بنت حاسس ان فى حاجة بجد تربط بينى و بينك اول مرة وحدة تكون فاهمة دماغى كدا و احس من نحيتها مشاعر بصراحة مش عارف اوصفها و اول مرة ف حياتى اعمل الى انتى بتقرائيه ده دلوقتى يعسل بجد معنديش اى كلام تانى اقوله غير كل سنة و انتى طيبة بجد يا غوغو و كل سنة و انتى بصحة و سلامة و تحققى كل الى نفسك فيه ( انا ليه بجد + بحبك 💙 )</div>
+
+      <div class="letter-closing">بحبك بحبك بحبك 🐈‍⬛💙</div>
+
+      <div id="toast" class="toast"></div>
+    </article>
+  </main>
+
+  <!-- قطط سوداء تطل أثناء التصفح -->
+  <svg id="cat-top-right" class="scroll-cat" viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M25 45 L18 14 L42 30 Z" fill="#18181b"/>
+    <path d="M75 45 L82 14 L58 30 Z" fill="#18181b"/>
+    <circle cx="50" cy="56" r="30" fill="#18181b"/>
+    <circle cx="40" cy="52" r="5" fill="#ef4444"/>
+    <circle cx="60" cy="52" r="5" fill="#38bdf8"/>
+    <circle cx="40" cy="52" r="2.2" fill="#000"/>
+    <circle cx="60" cy="52" r="2.2" fill="#000"/>
+  </svg>
+
+  <svg id="cat-left" class="scroll-cat" viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M25 45 L18 14 L42 30 Z" fill="#18181b"/>
+    <path d="M75 45 L82 14 L58 30 Z" fill="#18181b"/>
+    <circle cx="50" cy="56" r="30" fill="#18181b"/>
+    <circle cx="40" cy="52" r="5" fill="#fde047"/>
+    <circle cx="60" cy="52" r="5" fill="#fde047"/>
+    <circle cx="40" cy="52" r="2.2" fill="#000"/>
+    <circle cx="60" cy="52" r="2.2" fill="#000"/>
+    <polygon points="48,60 52,60 50,63" fill="#f472b6"/>
+  </svg>
+
+  <svg id="cat-right" class="scroll-cat" viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M25 45 L18 14 L42 30 Z" fill="#18181b"/>
+    <path d="M75 45 L82 14 L58 30 Z" fill="#18181b"/>
+    <circle cx="50" cy="56" r="30" fill="#18181b"/>
+    <circle cx="40" cy="52" r="5" fill="#38bdf8"/>
+    <circle cx="60" cy="52" r="5" fill="#38bdf8"/>
+    <circle cx="40" cy="52" r="2.2" fill="#000"/>
+    <circle cx="60" cy="52" r="2.2" fill="#000"/>
+    <polygon points="48,60 52,60 50,63" fill="#f472b6"/>
+  </svg>
+
+  <svg id="cat-bottom" class="scroll-cat" viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M25 48 L18 16 L42 32 Z" fill="#18181b"/>
+    <path d="M75 48 L82 16 L58 32 Z" fill="#18181b"/>
+    <circle cx="50" cy="60" r="32" fill="#18181b"/>
+    <circle cx="39" cy="55" r="5.5" fill="#fde047"/>
+    <circle cx="61" cy="55" r="5.5" fill="#fde047"/>
+    <circle cx="39" cy="55" r="2.4" fill="#000"/>
+    <circle cx="61" cy="55" r="2.4" fill="#000"/>
+    <polygon points="47,63 53,63 50,67" fill="#f472b6"/>
+  </svg>
+
+  <script>
+    const envelopeScreen = document.getElementById("envelope-screen");
+    const songGateScreen = document.getElementById("song-gate-screen");
+    const readyLetterBtn = document.getElementById("ready-letter-btn");
+    const letterPage = document.getElementById("letter-page");
+    const yesBtn = document.getElementById("yes-btn");
+    const noBtn = document.getElementById("no-btn");
+    const noHint = document.getElementById("no-hint");
+    const heartBurstLayer = document.getElementById("heart-burst-layer");
+    const letterAudio = document.getElementById("letter-audio");
+    const letterContent = document.getElementById("letter-content");
+    const saveBtn = document.getElementById("save-btn");
+    const copyBtn = document.getElementById("copy-btn");
+    const toast = document.getElementById("toast");
+
+    const AUDIO_CANDIDATES = [
+      "song.m4a",
+      "song.mp3",
+      "tul8te - Wala Ash Wala Kan.m4a",
+      "tul8te - Wala Ash Wala Kan.mp3"
+    ];
+    let activeAudioSrc = null;
+
+    const hints = [
+      "مش هتعرف تدوس لا 🐈‍⬛",
+      "الزرار بيهرب منك!",
+      "جرب تدوس نعم وشوف 💙❤️"
+    ];
+    let hintCount = 0;
+
+    function moveNoButton(clientX, clientY) {
+      noBtn.style.position = "fixed";
+      const margin = 20;
+      const w = noBtn.offsetWidth || 85;
+      const h = noBtn.offsetHeight || 44;
+      const maxLeft = Math.max(margin, window.innerWidth - w - margin);
+      const maxTop = Math.max(margin, window.innerHeight - h - margin);
+
+      let left = margin + Math.random() * (maxLeft - margin);
+      let top = margin + Math.random() * (maxTop - margin);
+
+      if (typeof clientX === "number" && typeof clientY === "number") {
+        if (Math.hypot(left + w / 2 - clientX, top + h / 2 - clientY) < 130) {
+          left = clientX < window.innerWidth / 2 ? maxLeft : margin;
+          top = clientY < window.innerHeight / 2 ? maxTop : margin;
+        }
+      }
+
+      noBtn.style.left = `${left}px`;
+      noBtn.style.top = `${top}px`;
+      noHint.textContent = hints[hintCount % hints.length];
+      hintCount++;
+    }
+
+    document.addEventListener("pointermove", (e) => {
+      if (envelopeScreen.classList.contains("opened")) return;
+
+      const noRect = noBtn.getBoundingClientRect();
+      const dNo = Math.hypot(
+        e.clientX - (noRect.left + noRect.width / 2),
+        e.clientY - (noRect.top + noRect.height / 2)
+      );
+      if (dNo < 100) moveNoButton(e.clientX, e.clientY);
+
+      const yesRect = yesBtn.getBoundingClientRect();
+      const dYes = Math.hypot(
+        e.clientX - (yesRect.left + yesRect.width / 2),
+        e.clientY - (yesRect.top + yesRect.height / 2)
+      );
+      yesBtn.classList.toggle("near", dYes < 115);
+    });
+
+    noBtn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      moveNoButton(e.clientX, e.clientY);
+    });
+    noBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      moveNoButton(e.clientX, e.clientY);
+    });
+
+    function burstHearts(count = 48) {
+      const palette = ["💙", "❤️", "🩵", "♥️"];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("span");
+        el.className = "burst-heart";
+        el.textContent = palette[i % palette.length];
+        el.style.left = `${Math.random() * 100}%`;
+        el.style.setProperty("--size", `${20 + Math.random() * 26}px`);
+        el.style.setProperty("--drift", `${(Math.random() - 0.5) * 220}px`);
+        el.style.setProperty("--scale", `${0.9 + Math.random() * 0.85}`);
+        el.style.setProperty("--rot", `${(Math.random() - 0.5) * 90}deg`);
+        el.style.setProperty("--dur", `${2.1 + Math.random() * 1.8}s`);
+        el.style.animationDelay = `${Math.random() * 0.45}s`;
+        heartBurstLayer.appendChild(el);
+        setTimeout(() => el.remove(), 4500);
+      }
+    }
+
+    function resolveAudioSource(candidate) {
+      return new Promise((resolve) => {
+        const probe = document.createElement("audio");
+        const encoded = encodeURI(candidate);
+        const cleanup = () => {
+          probe.removeEventListener("canplay", onOk);
+          probe.removeEventListener("loadedmetadata", onOk);
+          probe.removeEventListener("error", onErr);
+        };
+        const onOk = () => { cleanup(); resolve(encoded); };
+        const onErr = () => { cleanup(); resolve(null); };
+        probe.preload = "metadata";
+        probe.addEventListener("canplay", onOk, { once: true });
+        probe.addEventListener("loadedmetadata", onOk, { once: true });
+        probe.addEventListener("error", onErr, { once: true });
+        probe.src = encoded;
+      });
+    }
+
+    async function ensureAudioReady() {
+      if (activeAudioSrc && letterAudio.src) return true;
+      for (const candidate of AUDIO_CANDIDATES) {
+        const found = await resolveAudioSource(candidate);
+        if (found) {
+          activeAudioSrc = found;
+          letterAudio.src = found;
+          return true;
+        }
+      }
+      return false;
+    }
+
+    yesBtn.addEventListener("click", () => {
+      envelopeScreen.classList.add("opened");
+      songGateScreen.classList.add("visible");
+      burstHearts(56);
+    });
+
+    readyLetterBtn.addEventListener("click", async () => {
+      songGateScreen.classList.remove("visible");
+      letterPage.classList.add("visible");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (letterAudio.paused) {
+        const ready = await ensureAudioReady();
+        if (ready) {
+          letterAudio.play().catch(() => {});
+        }
+      }
+    });
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      setTimeout(() => { toast.textContent = ""; }, 2500);
+    }
+
+    saveBtn.addEventListener("click", () => {
+      const fullText = `${letterContent.textContent}\n\nبحبك بحبك بحبك 🐈‍⬛💙`;
+      localStorage.setItem("saved_letter_1_1_2027", fullText);
+      const blob = new Blob([fullText], { type: "text/plain;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "رسالة-1-1-2027.txt";
+      link.click();
+      URL.revokeObjectURL(link.href);
+      showToast("تم حفظ الرسالة ✅");
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      const fullText = `${letterContent.textContent}\n\nبحبك بحبك بحبك 🐈‍⬛💙`;
+      try {
+        await navigator.clipboard.writeText(fullText);
+        showToast("تم نسخ الرسالة 📋");
+      } catch {
+        showToast("تعذر النسخ التلقائي، حدد النص وانسخه");
+      }
+    });
+
+    const catTopRight = document.getElementById("cat-top-right");
+    const catLeft = document.getElementById("cat-left");
+    const catRight = document.getElementById("cat-right");
+    const catBottom = document.getElementById("cat-bottom");
+
+    window.addEventListener("scroll", () => {
+      const sc = window.scrollY;
+      catTopRight.classList.toggle("active", sc > 30);
+      catLeft.classList.toggle("active", sc > 80);
+      catRight.classList.toggle("active", sc > 230);
+      catBottom.classList.toggle("active", sc > 380);
+    }, { passive: true });
+  </script>
+</body>
+</html>
